@@ -1,0 +1,256 @@
+/* css/style.css - satu file CSS untuk seluruh proyek */
+:root {
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --accent: #3b82f6;
+    --danger: #ef4444;
+    --muted: #6b7280;
+    --radius: 12px;
+    --gap: 14px;
+    --shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+    --max-width: 900px;
+    --font-sans: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, var(--bg), #ffffff);
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding: 28px 16px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+}
+
+/* Header */
+header {
+    margin-bottom: 18px
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px
+}
+
+.lead {
+    margin: 6px 0 0;
+    color: var(--muted)
+}
+
+/* Cards */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+}
+
+/* Form */
+.form-row {
+    display: flex;
+    gap: var(--gap);
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column
+}
+
+label {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--muted)
+}
+
+input[type="text"],
+input[type="date"],
+input[type="search"],
+select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e6e9ef;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus {
+    outline: 3px solid rgba(59, 130, 246, 0.12);
+    border-color: var(--accent)
+}
+
+.btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn.primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 6px 12px rgba(59, 130, 246, 0.14);
+}
+
+.btn.danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.12);
+}
+
+/* Controls */
+.filter-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+.filter-row label {
+    margin: 0 6px 0 0;
+    color: var(--muted)
+}
+
+/* List */
+.list h2 {
+    margin-top: 0
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.todo-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #eef2ff;
+    background: linear-gradient(180deg, #ffffff, #fbfdff);
+}
+
+.todo-main {
+    flex: 1;
+    min-width: 0
+}
+
+.todo-title {
+    font-weight: 600;
+    margin: 0 0 6px;
+    word-break: break-word
+}
+
+.todo-meta {
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.todo-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.icon-btn {
+    background: transparent;
+    border: 0;
+    padding: 6px;
+    border-radius: 8px;
+    cursor: pointer
+}
+
+.icon-btn.delete {
+    color: var(--danger);
+    font-weight: 700
+}
+
+/* status labels */
+.label {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.label.overdue {
+    background: #fff0f0;
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.08)
+}
+
+.label.today {
+    background: #f0f9ff;
+    color: #0369a1;
+    border: 1px solid rgba(3, 105, 161, 0.06)
+}
+
+.label.upcoming {
+    background: #f0fff4;
+    color: #065f46;
+    border: 1px solid rgba(6, 95, 70, 0.06)
+}
+
+/* errors & empty msg */
+.error {
+    color: var(--danger);
+    font-size: 13px;
+    height: 16px;
+    margin-top: 6px;
+    display: block
+}
+
+.muted {
+    color: var(--muted);
+    margin: 10px 0 0
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 10px;
+    color: var(--muted)
+}
+
+/* Responsive */
+@media (max-width:640px) {
+    .form-row {
+        flex-direction: column
+    }
+
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch
+    }
+
+    .todo-actions {
+        flex-direction: row-reverse
+    }
+}
